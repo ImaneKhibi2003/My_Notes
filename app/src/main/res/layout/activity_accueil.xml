@@ -14,7 +14,8 @@
         android:background="?attr/colorPrimary"
         android:elevation="4dp"
         app:title="@string/titre_accueil"
-        app:titleTextColor="@android:color/white" />
+        app:titleTextColor="@android:color/white"
+        app:subtitleTextColor="@android:color/white"/>
 
     <!-- La liste et le message "vide" au même endroit -->
     <FrameLayout

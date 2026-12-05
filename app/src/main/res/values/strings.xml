@@ -13,4 +13,9 @@
     <string name="tri_date">Par date (récentes d\'abord)</string>
     <string name="tri_titre">Par titre (A → Z)</string>
     <string name="tri_favori">Favoris d\'abord</string>
+    <string name="toutes_les_notes">Afficher toutes les notes</string>
+    <plurals name="nb_notes">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
 </resources>

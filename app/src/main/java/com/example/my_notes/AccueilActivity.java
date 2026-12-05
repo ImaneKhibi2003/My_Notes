@@ -1,45 +1,59 @@
 package com.example.my_notes;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.PopupMenu;
 
-import androidx.appcompat.widget.SearchView;
-import android.util.Log;
 import java.util.ArrayList;
 
 public class AccueilActivity extends AppCompatActivity {
 
+    private static final String TAG = "ACCUEIL";   // nom pour filtrer dans Logcat
+
     private DatabaseHelper db;
-    private static final String TAG = "ACCUEIL";
     private NoteAdapter adapter;
 
-    // Filtres actuels de la liste (on les utilisera aux étapes 8 et 10)
+    // Filtres actuels de la liste
     private String recherche = "";
     private long matiereId = 0;                    // 0 = toutes les matières
+    private String matiereNom = "";
     private String tri = DatabaseHelper.TRI_DATE;
+
+    // Reçoit le choix fait dans l'écran des matières
+    private ActivityResultLauncher<Intent> lanceurMatieres;
+
+    // ===== CYCLE DE VIE =====
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.d(TAG, "onCreate");
+
+        // Après une rotation de l'écran, on retrouve le tri et la matière choisis
         if (savedInstanceState != null) {
             tri = savedInstanceState.getString("tri", DatabaseHelper.TRI_DATE);
             matiereId = savedInstanceState.getLong("matiereId", 0);
+            matiereNom = savedInstanceState.getString("matiereNom", "");
         }
+
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_accueil);
 
@@ -53,6 +67,7 @@ public class AccueilActivity extends AppCompatActivity {
         // La Toolbar devient la barre de l'activité
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        afficherFiltre();
 
         db = new DatabaseHelper(this);
 
@@ -75,6 +90,18 @@ public class AccueilActivity extends AppCompatActivity {
         Button btnAjouter = findViewById(R.id.btnAjouter);
         btnAjouter.setOnClickListener(v ->
                 Toast.makeText(this, "Le formulaire d'ajout arrive bientôt", Toast.LENGTH_SHORT).show());
+
+        // Récupère le choix de l'écran des matières
+        lanceurMatieres = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                resultat -> {
+                    if (resultat.getResultCode() == RESULT_OK && resultat.getData() != null) {
+                        matiereId = resultat.getData().getLongExtra("matiere_id", 0);
+                        matiereNom = resultat.getData().getStringExtra("matiere_nom");
+                        afficherFiltre();
+                        chargerNotes();
+                    }
+                });
 
         insererNotesDeTest();   // TEMPORAIRE : à supprimer quand l'écran d'ajout marchera
     }
@@ -124,27 +151,43 @@ public class AccueilActivity extends AppCompatActivity {
         super.onSaveInstanceState(outState);
         outState.putString("tri", tri);
         outState.putLong("matiereId", matiereId);
+        outState.putString("matiereNom", matiereNom);
     }
 
+    // ===== LISTE DES NOTES =====
+
+    // Lit la base de données et met à jour la liste
     private void chargerNotes() {
         adapter.remplacer(db.getNotes(recherche, matiereId, tri));
     }
 
+    // Affiche le nom de la matière filtrée sous le titre de la barre
+    private void afficherFiltre() {
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setSubtitle(matiereId > 0 ? matiereNom : null);
+        }
+    }
+
+    // ===== MENU DE LA TOOLBAR =====
+
+    // Crée le menu de la barre du haut
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_accueil, menu);
+
+        // Configuration de la recherche
         MenuItem itemRecherche = menu.findItem(R.id.action_search);
         SearchView searchView = (SearchView) itemRecherche.getActionView();
         searchView.setQueryHint(getString(R.string.hint_recherche));
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                return false;
+                return false;   // pas d'action particulière, le filtre est déjà appliqué
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                recherche = newText.trim();
+                recherche = newText.trim();   // à chaque lettre tapée
                 chargerNotes();
                 return true;
             }
@@ -152,6 +195,7 @@ public class AccueilActivity extends AppCompatActivity {
         return true;
     }
 
+    // Réagit au clic sur une icône de la barre du haut
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
@@ -160,7 +204,7 @@ public class AccueilActivity extends AppCompatActivity {
             afficherMenuTri();
             return true;
         } else if (id == R.id.action_matieres) {
-            Toast.makeText(this, "L'écran Matières arrive bientôt", Toast.LENGTH_SHORT).show();
+            lanceurMatieres.launch(new Intent(this, ListeMatieresActivity.class));
             return true;
         } else if (id == R.id.action_profil) {
             Toast.makeText(this, "L'écran Profil arrive bientôt", Toast.LENGTH_SHORT).show();
@@ -169,7 +213,7 @@ public class AccueilActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-
+    // Petit menu qui s'ouvre sous l'icône de tri
     private void afficherMenuTri() {
         View ancre = findViewById(R.id.action_tri);
         if (ancre == null) {
@@ -192,7 +236,9 @@ public class AccueilActivity extends AppCompatActivity {
         });
         popup.show();
     }
+
     // ===== TEMPORAIRE : 3 notes pour tester l'affichage =====
+
     private void insererNotesDeTest() {
         if (!db.getNotes("", 0, DatabaseHelper.TRI_DATE).isEmpty()) {
             return;   // il y a déjà des notes, on n'ajoute rien

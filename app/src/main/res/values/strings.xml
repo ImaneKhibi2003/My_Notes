@@ -5,4 +5,12 @@
     <string name="aucune_note">Aucune note pour le moment</string>
     <string name="ajouter_note">+ Ajouter une note</string>
     <string name="favori">Note favorite</string>
+    <string name="rechercher">Rechercher</string>
+    <string name="hint_recherche">Rechercher une note…</string>
+    <string name="trier">Trier</string>
+    <string name="matieres">Matières</string>
+    <string name="profil">Profil</string>
+    <string name="tri_date">Par date (récentes d\'abord)</string>
+    <string name="tri_titre">Par titre (A → Z)</string>
+    <string name="tri_favori">Favoris d\'abord</string>
 </resources>

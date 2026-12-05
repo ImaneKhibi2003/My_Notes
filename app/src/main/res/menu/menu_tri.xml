@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/tri_date"
+        android:title="@string/tri_date" />
+
+    <item
+        android:id="@+id/tri_titre"
+        android:title="@string/tri_titre" />
+
+    <item
+        android:id="@+id/tri_favori"
+        android:title="@string/tri_favori" />
+
+</menu>

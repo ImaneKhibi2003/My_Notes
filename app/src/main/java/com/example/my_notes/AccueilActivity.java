@@ -12,6 +12,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.PopupMenu;
+
+import androidx.appcompat.widget.SearchView;
 
 import java.util.ArrayList;
 
@@ -79,6 +85,72 @@ public class AccueilActivity extends AppCompatActivity {
         adapter.remplacer(db.getNotes(recherche, matiereId, tri));
     }
 
+    // Crée le menu de la barre du haut
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_accueil, menu);
+
+        // Configuration de la recherche
+        MenuItem itemRecherche = menu.findItem(R.id.action_search);
+        SearchView searchView = (SearchView) itemRecherche.getActionView();
+        searchView.setQueryHint(getString(R.string.hint_recherche));
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                return false;   // pas d'action particulière, le filtre est déjà appliqué
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                recherche = newText.trim();   // à chaque lettre tapée
+                chargerNotes();
+                return true;
+            }
+        });
+        return true;
+    }
+
+    // Réagit au clic sur une icône de la barre du haut
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.action_tri) {
+            afficherMenuTri();
+            return true;
+        } else if (id == R.id.action_matieres) {
+            Toast.makeText(this, "L'écran Matières arrive bientôt", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (id == R.id.action_profil) {
+            Toast.makeText(this, "L'écran Profil arrive bientôt", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    // Petit menu qui s'ouvre sous l'icône de tri
+    private void afficherMenuTri() {
+        View ancre = findViewById(R.id.action_tri);
+        if (ancre == null) {
+            ancre = findViewById(R.id.toolbar);
+        }
+
+        PopupMenu popup = new PopupMenu(this, ancre);
+        popup.getMenuInflater().inflate(R.menu.menu_tri, popup.getMenu());
+        popup.setOnMenuItemClickListener(choix -> {
+            int idChoix = choix.getItemId();
+            if (idChoix == R.id.tri_titre) {
+                tri = DatabaseHelper.TRI_TITRE;
+            } else if (idChoix == R.id.tri_favori) {
+                tri = DatabaseHelper.TRI_FAVORI;
+            } else {
+                tri = DatabaseHelper.TRI_DATE;
+            }
+            chargerNotes();
+            return true;
+        });
+        popup.show();
+    }
     // ===== TEMPORAIRE : 3 notes pour tester l'affichage =====
     private void insererNotesDeTest() {
         if (!db.getNotes("", 0, DatabaseHelper.TRI_DATE).isEmpty()) {

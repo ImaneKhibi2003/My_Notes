@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ajouter_matiere">Ajouter une matière</string>
+    <string name="ajouter">Ajouter</string>
+    <string name="hint_nom_matiere">Nom de la matière</string>
+    <string name="matiere_ajoutee">Matière ajoutée</string>
+    <string name="matiere_existe">Cette matière existe déjà</string>
+    <string name="matiere_nom_vide">Le nom est obligatoire</string>
+    <string name="astuce_matieres">Appui long sur une matière pour la supprimer</string>
+    <string name="supprimer_matiere_titre">Supprimer la matière</string>
+    <string name="supprimer_matiere_msg">Voulez-vous supprimer la matière « %1$s » ?</string>
+    <string name="supprimer_matiere_msg_notes">Voulez-vous supprimer la matière « %1$s » ? Attention : ses %2$d notes seront aussi supprimées.</string>
+    <string name="matiere_supprimee">Matière supprimée</string>
+    <string name="derniere_matiere">Il doit rester au moins une matière</string>
+</resources>

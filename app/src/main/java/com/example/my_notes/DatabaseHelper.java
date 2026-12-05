@@ -197,4 +197,23 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return matieres;
     }
 
+    public long insererMatiere(String nom) {
+        ContentValues valeurs = new ContentValues();
+        valeurs.put("nom", nom);
+        return getWritableDatabase().insert("matieres", null, valeurs);
+    }
+
+    // Supprime une matière ET ses notes (sinon la clé étrangère bloquerait la suppression)
+    public void supprimerMatiere(long id) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete("notes", "matiere_id = ?", new String[]{String.valueOf(id)});
+            db.delete("matieres", "id = ?", new String[]{String.valueOf(id)});
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
 }

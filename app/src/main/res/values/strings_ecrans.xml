@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Ajout / modification d'une note -->
+    <string name="titre_nouvelle_note">Nouvelle note</string>
+    <string name="titre_modifier_note">Modifier la note</string>
+    <string name="hint_titre">Titre</string>
+    <string name="hint_contenu">Contenu de la note</string>
+    <string name="label_matiere">Matière</string>
+    <string name="label_priorite">Priorité</string>
+    <string name="priorite_basse">Basse</string>
+    <string name="priorite_moyenne">Moyenne</string>
+    <string name="priorite_haute">Haute</string>
+    <string name="marquer_favori">Marquer comme favori</string>
+    <string name="hint_date">Date (cliquer pour choisir)</string>
+    <string name="hint_heure">Heure de rappel (cliquer pour choisir)</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="annuler">Annuler</string>
+    <string name="confirm_enregistrer_msg">Voulez-vous enregistrer cette note ?</string>
+    <string name="oui">Oui</string>
+    <string name="non">Non</string>
+    <string name="erreur_titre">Le titre est obligatoire</string>
+    <string name="note_enregistree">Note enregistrée</string>
+
+    <!-- Détail d'une note -->
+    <string name="titre_detail">Détail de la note</string>
+    <string name="actions">Actions</string>
+    <string name="action_modifier">Modifier</string>
+    <string name="action_supprimer">Supprimer</string>
+    <string name="action_partager">Partager</string>
+    <string name="confirm_supprimer_titre">Supprimer la note</string>
+    <string name="confirm_supprimer_msg">Cette note sera définitivement supprimée. Continuer ?</string>
+    <string name="note_supprimee">Note supprimée</string>
+    <string name="partager_via">Partager la note via</string>
+    <string name="label_contenu">Contenu</string>
+    <string name="matiere_format">Matière : %1$s</string>
+    <string name="date_format">Date : %1$s</string>
+    <string name="priorite_format">Priorité : %1$s</string>
+    <string name="favori_format">Favori : %1$s</string>
+    <string name="aucune_date">Non définie</string>
+
+    <!-- Profil -->
+    <string name="hint_nom">Nom</string>
+    <string name="hint_prenom">Prénom</string>
+    <string name="hint_filiere">Filière</string>
+    <string name="profil_enregistre">Profil enregistré</string>
+    <string name="menu_apropos">À propos</string>
+    <string name="menu_effacer">Effacer toutes les notes</string>
+    <string name="apropos_message">MyNotes – Gestion des notes de cours\nVersion 1.0\nProjet Android – EMSI</string>
+    <string name="fermer">Fermer</string>
+    <string name="confirm_effacer_titre">Effacer toutes les notes</string>
+    <string name="confirm_effacer_msg">Toutes vos notes seront supprimées définitivement. Continuer ?</string>
+    <string name="notes_effacees">Toutes les notes ont été effacées</string>
+
+</resources>

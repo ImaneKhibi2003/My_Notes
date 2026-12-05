@@ -1,3 +1,21 @@
 <resources>
-    <string name="app_name">My_notes</string>
+    <string name="app_name">MyNotes</string>
+    <string name="logo_description">Logo de l\'application MyNotes</string>
+    <string name="titre_accueil">Mes notes</string>
+    <string name="aucune_note">Aucune note pour le moment</string>
+    <string name="ajouter_note">+ Ajouter une note</string>
+    <string name="favori">Note favorite</string>
+    <string name="rechercher">Rechercher</string>
+    <string name="hint_recherche">Rechercher une note…</string>
+    <string name="trier">Trier</string>
+    <string name="matieres">Matières</string>
+    <string name="profil">Profil</string>
+    <string name="tri_date">Par date (récentes d\'abord)</string>
+    <string name="tri_titre">Par titre (A → Z)</string>
+    <string name="tri_favori">Favoris d\'abord</string>
+    <string name="toutes_les_notes">Afficher toutes les notes</string>
+    <plurals name="nb_notes">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
 </resources>

@@ -10,7 +10,6 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -78,18 +77,20 @@ public class AccueilActivity extends AppCompatActivity {
         lvNotes.setAdapter(adapter);
         lvNotes.setEmptyView(tvVide);   // affiché automatiquement si la liste est vide
 
-        // Clic sur une note : l'écran Détail sera relié plus tard
+        // Clic sur une note : on ouvre le détail en lui passant l'id de la note
         lvNotes.setOnItemClickListener((parent, view, position, id) -> {
             Note note = adapter.getItem(position);
             if (note != null) {
-                Toast.makeText(this, "Détail de : " + note.getTitre(), Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(this, DetailNoteActivity.class);
+                intent.putExtra("note_id", note.getId());
+                startActivity(intent);
             }
         });
 
-        // Bouton d'ajout : l'écran d'ajout sera relié plus tard
+        // Bouton d'ajout : mode création (pas de note_id)
         Button btnAjouter = findViewById(R.id.btnAjouter);
         btnAjouter.setOnClickListener(v ->
-                Toast.makeText(this, "Le formulaire d'ajout arrive bientôt", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, AjoutNoteActivity.class)));
 
         // Récupère le choix de l'écran des matières
         lanceurMatieres = registerForActivityResult(
@@ -102,8 +103,6 @@ public class AccueilActivity extends AppCompatActivity {
                         chargerNotes();
                     }
                 });
-
-        insererNotesDeTest();   // TEMPORAIRE : à supprimer quand l'écran d'ajout marchera
     }
 
     @Override
@@ -207,7 +206,7 @@ public class AccueilActivity extends AppCompatActivity {
             lanceurMatieres.launch(new Intent(this, ListeMatieresActivity.class));
             return true;
         } else if (id == R.id.action_profil) {
-            Toast.makeText(this, "L'écran Profil arrive bientôt", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, ProfilActivity.class));
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -235,29 +234,5 @@ public class AccueilActivity extends AppCompatActivity {
             return true;
         });
         popup.show();
-    }
-
-    // ===== TEMPORAIRE : 3 notes pour tester l'affichage =====
-
-    private void insererNotesDeTest() {
-        if (!db.getNotes("", 0, DatabaseHelper.TRI_DATE).isEmpty()) {
-            return;   // il y a déjà des notes, on n'ajoute rien
-        }
-        ajouterNoteDeTest("Cours de Java", "Les classes et les objets", 2, "2026-12-05", "10:30", true);
-        ajouterNoteDeTest("Exercices d'analyse", "Limites et dérivées", 1, "2026-12-03", "14:00", false);
-        ajouterNoteDeTest("Vocabulaire", "Unité 4", 4, "2026-12-01", "08:15", false);
-    }
-
-    private void ajouterNoteDeTest(String titre, String contenu, long matiere,
-                                   String date, String heure, boolean favori) {
-        Note n = new Note();
-        n.setTitre(titre);
-        n.setContenu(contenu);
-        n.setMatiereId(matiere);
-        n.setDate(date);
-        n.setHeure(heure);
-        n.setPriorite(1);
-        n.setFavori(favori);
-        db.insererNote(n);
     }
 }

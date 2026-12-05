@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">My_notes</string>
+    <string name="app_name">MyNotes</string>
+    <string name="logo_description">Logo de l\'application MyNotes</string>
 </resources>

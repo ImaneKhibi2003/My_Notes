@@ -6,84 +6,101 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:elevation="4dp"
-        app:titleTextColor="@android:color/white" />
+        android:background="@color/background"
+        app:titleTextAppearance="@style/TextAppearance.MyNotes.ToolbarTitle" />
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
 
             <!-- Titre -->
-            <EditText
-                android:id="@+id/etTitre"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_titre"
-                android:inputType="textCapSentences"
-                android:maxLines="1" />
+                android:hint="@string/hint_titre">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTitre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Matière -->
             <TextView
+                style="@style/MyNotes.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/label_matiere"
-                android:textStyle="bold" />
+                android:layout_marginTop="20dp"
+                android:text="@string/label_matiere" />
 
             <Spinner
                 android:id="@+id/spMatiere"
                 android:layout_width="match_parent"
-                android:layout_height="48dp" />
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_spinner"
+                android:paddingStart="16dp"
+                android:paddingEnd="48dp" />
 
             <!-- Contenu -->
-            <EditText
-                android:id="@+id/etContenu"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="top|start"
-                android:hint="@string/hint_contenu"
-                android:inputType="textMultiLine|textCapSentences"
-                android:minLines="5" />
+                android:layout_marginTop="20dp"
+                android:hint="@string/hint_contenu">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etContenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="6" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Priorité -->
             <TextView
+                style="@style/MyNotes.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/label_priorite"
-                android:textStyle="bold" />
+                android:layout_marginTop="20dp"
+                android:text="@string/label_priorite" />
 
             <RadioGroup
                 android:id="@+id/rgPriorite"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rbBasse"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginEnd="12dp"
                     android:text="@string/priorite_basse" />
 
                 <RadioButton
                     android:id="@+id/rbMoyenne"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginEnd="12dp"
                     android:checked="true"
                     android:text="@string/priorite_moyenne" />
 
@@ -100,43 +117,60 @@
                 android:id="@+id/cbFavori"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:text="@string/marquer_favori" />
 
             <!-- Date : un clic ouvre le calendrier -->
-            <EditText
-                android:id="@+id/etDate"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:clickable="true"
-                android:cursorVisible="false"
-                android:focusable="false"
-                android:hint="@string/hint_date"
-                android:inputType="none" />
+                android:hint="@string/hint_date">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:drawableStart="@drawable/ic_event"
+                    android:drawablePadding="12dp"
+                    android:focusable="false"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Heure : un clic ouvre l'horloge -->
-            <EditText
-                android:id="@+id/etHeure"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:clickable="true"
-                android:cursorVisible="false"
-                android:focusable="false"
-                android:hint="@string/hint_heure"
-                android:inputType="none" />
+                android:layout_marginTop="12dp"
+                android:hint="@string/hint_heure">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etHeure"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:drawableStart="@drawable/ic_schedule"
+                    android:drawablePadding="12dp"
+                    android:focusable="false"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Boutons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="28dp"
                 android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/btnAnnuler"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="56dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:text="@string/annuler" />
@@ -144,7 +178,7 @@
                 <Button
                     android:id="@+id/btnEnregistrer"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="56dp"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:text="@string/enregistrer" />

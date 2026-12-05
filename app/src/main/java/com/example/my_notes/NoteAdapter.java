@@ -9,6 +9,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 
 import java.util.List;
 
@@ -27,6 +28,7 @@ public class NoteAdapter extends ArrayAdapter<Note> {
         TextView tvMatiere;
         TextView tvDate;
         ImageView ivFavori;
+        View viPriorite;
     }
 
     @NonNull
@@ -42,6 +44,7 @@ public class NoteAdapter extends ArrayAdapter<Note> {
             holder.tvMatiere = convertView.findViewById(R.id.tvMatiere);
             holder.tvDate = convertView.findViewById(R.id.tvDate);
             holder.ivFavori = convertView.findViewById(R.id.ivFavori);
+            holder.viPriorite = convertView.findViewById(R.id.viPriorite);
             convertView.setTag(holder);
         } else {
             // Ligne recyclée : on réutilise ses vues
@@ -55,6 +58,17 @@ public class NoteAdapter extends ArrayAdapter<Note> {
             holder.tvMatiere.setText(note.getMatiereNom());
             holder.tvDate.setText(formaterDateHeure(note.getDate(), note.getHeure()));
             holder.ivFavori.setVisibility(note.isFavori() ? View.VISIBLE : View.GONE);
+
+            // Couleur de la barre : verte (basse), orange (moyenne), rouge (haute)
+            int couleur;
+            if (note.getPriorite() == 2) {
+                couleur = R.color.priority_high;
+            } else if (note.getPriorite() == 1) {
+                couleur = R.color.priority_medium;
+            } else {
+                couleur = R.color.priority_low;
+            }
+            holder.viPriorite.setBackgroundColor(ContextCompat.getColor(getContext(), couleur));
         }
         return convertView;
     }

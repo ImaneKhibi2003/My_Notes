@@ -6,14 +6,13 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:elevation="4dp"
+        android:background="@color/background"
         app:title="@string/profil"
-        app:titleTextColor="@android:color/white" />
+        app:titleTextAppearance="@style/TextAppearance.MyNotes.ToolbarTitle" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -23,37 +22,70 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
 
-            <EditText
-                android:id="@+id/etNom"
+            <!-- Avatar -->
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_avatar"
+                android:contentDescription="@string/profil"
+                android:padding="24dp"
+                android:src="@drawable/ic_person"
+                app:tint="@color/primary" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_nom"
-                android:inputType="textCapWords"
-                android:maxLines="1" />
+                android:hint="@string/hint_nom">
 
-            <EditText
-                android:id="@+id/etPrenom"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_prenom"
-                android:inputType="textCapWords"
-                android:maxLines="1" />
+                android:layout_marginTop="12dp"
+                android:hint="@string/hint_prenom">
 
-            <EditText
-                android:id="@+id/etFiliere"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPrenom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_filiere"
-                android:inputType="textCapWords"
-                android:maxLines="1" />
+                android:layout_marginTop="12dp"
+                android:hint="@string/hint_filiere">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etFiliere"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <Button
                 android:id="@+id/btnEnregistrerProfil"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="28dp"
                 android:text="@string/enregistrer" />
 
         </LinearLayout>

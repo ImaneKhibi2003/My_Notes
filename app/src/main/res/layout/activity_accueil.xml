@@ -6,18 +6,15 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- Barre du haut : plus tard, la recherche, les matières et le profil -->
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:elevation="4dp"
+        android:background="@color/background"
+        app:subtitleTextColor="@color/primary"
         app:title="@string/titre_accueil"
-        app:titleTextColor="@android:color/white"
-        app:subtitleTextColor="@android:color/white"/>
+        app:titleTextAppearance="@style/TextAppearance.MyNotes.ToolbarTitle" />
 
-    <!-- La liste et le message "vide" au même endroit -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -27,25 +24,38 @@
             android:id="@+id/lvNotes"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:divider="@android:color/darker_gray"
-            android:dividerHeight="1dp" />
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="96dp"
+            android:scrollbars="none" />
 
+        <!-- Affiché automatiquement quand la liste est vide -->
         <TextView
             android:id="@+id/tvVide"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:drawableTop="@drawable/ic_empty_notes"
+            android:drawablePadding="16dp"
             android:gravity="center"
+            android:paddingBottom="96dp"
             android:text="@string/aucune_note"
-            android:textSize="18sp" />
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp" />
+
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+            android:id="@+id/btnAjouter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="20dp"
+            android:text="@string/nouvelle_note_fab"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/primary"
+            app:icon="@drawable/ic_add"
+            app:iconTint="@color/white" />
 
     </FrameLayout>
-
-    <!-- Bouton pour créer une note -->
-    <Button
-        android:id="@+id/btnAjouter"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="@string/ajouter_note" />
 
 </LinearLayout>

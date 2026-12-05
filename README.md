@@ -63,8 +63,8 @@ Pour régénérer l'APK : **Build → Generate App Bundle(s) / APK(s) → Genera
 
 | Membre | Parties réalisées |
 |---|---|
-| [Nom Prénom du membre 1] | Base de données SQLite, Splash, Accueil, Liste des matières |
-| [Nom Prénom du membre 2] | Ajout / modification, Détail, Profil |
+| [Khibi Imane] | Base de données SQLite, Splash, Accueil, Liste des matières |
+| [Houda EL Farouk] | Ajout / modification, Détail, Profil |
 
 ## Choix de conception
 

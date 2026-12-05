@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">MyNotes</string>
     <string name="logo_description">Logo de l\'application MyNotes</string>
+    <string name="titre_accueil">Mes notes</string>
+    <string name="aucune_note">Aucune note pour le moment</string>
+    <string name="ajouter_note">+ Ajouter une note</string>
 </resources>

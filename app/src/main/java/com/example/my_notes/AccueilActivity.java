@@ -18,12 +18,13 @@ import android.view.View;
 import android.widget.PopupMenu;
 
 import androidx.appcompat.widget.SearchView;
-
+import android.util.Log;
 import java.util.ArrayList;
 
 public class AccueilActivity extends AppCompatActivity {
 
     private DatabaseHelper db;
+    private static final String TAG = "ACCUEIL";
     private NoteAdapter adapter;
 
     // Filtres actuels de la liste (on les utilisera aux étapes 8 et 10)
@@ -34,6 +35,11 @@ public class AccueilActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Log.d(TAG, "onCreate");
+        if (savedInstanceState != null) {
+            tri = savedInstanceState.getString("tri", DatabaseHelper.TRI_DATE);
+            matiereId = savedInstanceState.getLong("matiereId", 0);
+        }
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_accueil);
 
@@ -73,36 +79,72 @@ public class AccueilActivity extends AppCompatActivity {
         insererNotesDeTest();   // TEMPORAIRE : à supprimer quand l'écran d'ajout marchera
     }
 
-    // Recharge la liste chaque fois que l'écran redevient visible
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "onStart : l'écran devient visible");
+    }
+
+    // Recharge la liste chaque fois que l'écran redevient actif
     @Override
     protected void onResume() {
         super.onResume();
+        Log.d(TAG, "onResume : l'écran est actif, on recharge la liste");
         chargerNotes();
     }
 
-    // Lit la base de données et met à jour la liste
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d(TAG, "onPause : l'écran perd le focus");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "onStop : l'écran n'est plus visible");
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Log.d(TAG, "onRestart : retour après un arrêt");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy : l'activité est détruite");
+        db.close();   // on referme la base proprement
+    }
+
+    // Sauvegarde le tri et la matière avant une rotation de l'écran
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString("tri", tri);
+        outState.putLong("matiereId", matiereId);
+    }
+
     private void chargerNotes() {
         adapter.remplacer(db.getNotes(recherche, matiereId, tri));
     }
 
-    // Crée le menu de la barre du haut
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_accueil, menu);
-
-        // Configuration de la recherche
         MenuItem itemRecherche = menu.findItem(R.id.action_search);
         SearchView searchView = (SearchView) itemRecherche.getActionView();
         searchView.setQueryHint(getString(R.string.hint_recherche));
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                return false;   // pas d'action particulière, le filtre est déjà appliqué
+                return false;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                recherche = newText.trim();   // à chaque lettre tapée
+                recherche = newText.trim();
                 chargerNotes();
                 return true;
             }
@@ -110,7 +152,6 @@ public class AccueilActivity extends AppCompatActivity {
         return true;
     }
 
-    // Réagit au clic sur une icône de la barre du haut
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
@@ -128,7 +169,7 @@ public class AccueilActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    // Petit menu qui s'ouvre sous l'icône de tri
+
     private void afficherMenuTri() {
         View ancre = findViewById(R.id.action_tri);
         if (ancre == null) {

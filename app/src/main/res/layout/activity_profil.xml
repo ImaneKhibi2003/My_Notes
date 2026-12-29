@@ -24,7 +24,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Avatar -->
             <ImageView
                 android:layout_width="96dp"
                 android:layout_height="96dp"

@@ -16,13 +16,10 @@ import java.util.List;
 public class NoteAdapter extends ArrayAdapter<Note> {
 
     private final LayoutInflater inflater;
-
     public NoteAdapter(Context context, List<Note> notes) {
         super(context, 0, notes);
         inflater = LayoutInflater.from(context);
     }
-
-    // Garde en mémoire les vues d'une ligne (évite de les rechercher à chaque fois)
     private static class ViewHolder {
         TextView tvTitre;
         TextView tvMatiere;
@@ -37,7 +34,6 @@ public class NoteAdapter extends ArrayAdapter<Note> {
         ViewHolder holder;
 
         if (convertView == null) {
-            // Première fois : on crée la ligne à partir de item_note.xml
             convertView = inflater.inflate(R.layout.item_note, parent, false);
             holder = new ViewHolder();
             holder.tvTitre = convertView.findViewById(R.id.tvTitre);
@@ -47,19 +43,15 @@ public class NoteAdapter extends ArrayAdapter<Note> {
             holder.viPriorite = convertView.findViewById(R.id.viPriorite);
             convertView.setTag(holder);
         } else {
-            // Ligne recyclée : on réutilise ses vues
             holder = (ViewHolder) convertView.getTag();
         }
 
-        // On remplit la ligne avec les informations de la note
         Note note = getItem(position);
         if (note != null) {
             holder.tvTitre.setText(note.getTitre());
             holder.tvMatiere.setText(note.getMatiereNom());
             holder.tvDate.setText(formaterDateHeure(note.getDate(), note.getHeure()));
             holder.ivFavori.setVisibility(note.isFavori() ? View.VISIBLE : View.GONE);
-
-            // Couleur de la barre : verte (basse), orange (moyenne), rouge (haute)
             int couleur;
             if (note.getPriorite() == 2) {
                 couleur = R.color.priority_high;
@@ -72,15 +64,11 @@ public class NoteAdapter extends ArrayAdapter<Note> {
         }
         return convertView;
     }
-
-    // Remplace tout le contenu de la liste par de nouvelles notes
     public void remplacer(List<Note> nouvellesNotes) {
         clear();
         addAll(nouvellesNotes);
         notifyDataSetChanged();
     }
-
-    // Transforme "2026-12-05" en "05/12/2026" (+ l'heure si elle existe)
     private String formaterDateHeure(String date, String heure) {
         String resultat = "";
         if (date != null && date.length() == 10) {

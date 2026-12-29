@@ -17,7 +17,6 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class DetailNoteActivity extends AppCompatActivity {
-
     private DatabaseHelper db;
     private long noteId;
     private Note note;
@@ -36,7 +35,6 @@ public class DetailNoteActivity extends AppCompatActivity {
             return windowInsets;
         });
 
-        // Barre du haut avec flèche de retour
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -57,7 +55,6 @@ public class DetailNoteActivity extends AppCompatActivity {
         btnActions.setOnClickListener(v -> afficherMenuActions(btnActions));
     }
 
-    // Recharge la note à chaque retour (par exemple après une modification)
     @Override
     protected void onResume() {
         super.onResume();
@@ -66,7 +63,7 @@ public class DetailNoteActivity extends AppCompatActivity {
 
     private void chargerNote() {
         note = db.getNoteParId(noteId);
-        if (note == null) {   // note introuvable ou supprimée
+        if (note == null) {
             finish();
             return;
         }
@@ -96,7 +93,6 @@ public class DetailNoteActivity extends AppCompatActivity {
         tvContenu.setText(note.getContenu());
     }
 
-    // PopupMenu : modifier, supprimer, partager
     private void afficherMenuActions(Button ancre) {
         PopupMenu popup = new PopupMenu(this, ancre);
         popup.getMenuInflater().inflate(R.menu.menu_detail, popup.getMenu());
@@ -114,14 +110,12 @@ public class DetailNoteActivity extends AppCompatActivity {
         popup.show();
     }
 
-    // Ouvre le formulaire en mode modification
     private void modifierNote() {
         Intent intent = new Intent(this, AjoutNoteActivity.class);
         intent.putExtra("note_id", noteId);
         startActivity(intent);
     }
 
-    // AlertDialog de confirmation avant de supprimer
     private void confirmerSuppression() {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.confirm_supprimer_titre)
@@ -135,7 +129,6 @@ public class DetailNoteActivity extends AppCompatActivity {
                 .show();
     }
 
-    // Partage le texte de la note vers une autre appli (messages, mail...)
     private void partagerNote() {
         if (note == null) {
             return;
@@ -149,7 +142,6 @@ public class DetailNoteActivity extends AppCompatActivity {
         startActivity(Intent.createChooser(envoi, getString(R.string.partager_via)));
     }
 
-    // Transforme "2026-12-05" en "05/12/2026" (+ l'heure si elle existe)
     private String formaterDateHeure(String date, String heure) {
         String resultat = "";
         if (date != null && date.length() == 10) {
@@ -161,7 +153,6 @@ public class DetailNoteActivity extends AppCompatActivity {
         return resultat;
     }
 
-    // Flèche de retour de la Toolbar
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {

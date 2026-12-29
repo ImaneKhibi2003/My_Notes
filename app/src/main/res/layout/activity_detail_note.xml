@@ -26,7 +26,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Carte 1 : informations -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -85,7 +84,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Carte 2 : contenu -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -123,7 +121,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Ouvre le PopupMenu : modifier / supprimer / partager -->
     <Button
         android:id="@+id/btnActions"
         android:layout_width="match_parent"

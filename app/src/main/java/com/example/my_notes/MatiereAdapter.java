@@ -44,7 +44,6 @@ public class MatiereAdapter extends ArrayAdapter<Matiere> {
         if (matiere != null) {
             holder.tvNom.setText(matiere.getNom());
             int nb = matiere.getNombreNotes();
-            // "1 note" ou "3 notes" selon le nombre
             holder.tvNombre.setText(
                     getContext().getResources().getQuantityString(R.plurals.nb_notes, nb, nb));
         }

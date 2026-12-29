@@ -24,29 +24,21 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;
 
 public class AccueilActivity extends AppCompatActivity {
-
-    private static final String TAG = "ACCUEIL";   // nom pour filtrer dans Logcat
-
+    private static final String TAG = "ACCUEIL";
     private DatabaseHelper db;
     private NoteAdapter adapter;
-
-    // Filtres actuels de la liste
     private String recherche = "";
-    private long matiereId = 0;                    // 0 = toutes les matières
+    private long matiereId = 0;
     private String matiereNom = "";
     private String tri = DatabaseHelper.TRI_DATE;
-
-    // Reçoit le choix fait dans l'écran des matières
     private ActivityResultLauncher<Intent> lanceurMatieres;
 
-    // ===== CYCLE DE VIE =====
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.d(TAG, "onCreate");
 
-        // Après une rotation de l'écran, on retrouve le tri et la matière choisis
         if (savedInstanceState != null) {
             tri = savedInstanceState.getString("tri", DatabaseHelper.TRI_DATE);
             matiereId = savedInstanceState.getLong("matiereId", 0);
@@ -56,28 +48,23 @@ public class AccueilActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_accueil);
 
-        // Évite que le contenu passe sous la barre d'état et la barre de navigation
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, windowInsets) -> {
             Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return windowInsets;
         });
 
-        // La Toolbar devient la barre de l'activité
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         afficherFiltre();
 
         db = new DatabaseHelper(this);
 
-        // La liste : adapter vide au départ, rempli dans chargerNotes()
         ListView lvNotes = findViewById(R.id.lvNotes);
         TextView tvVide = findViewById(R.id.tvVide);
         adapter = new NoteAdapter(this, new ArrayList<>());
         lvNotes.setAdapter(adapter);
-        lvNotes.setEmptyView(tvVide);   // affiché automatiquement si la liste est vide
-
-        // Clic sur une note : on ouvre le détail en lui passant l'id de la note
+        lvNotes.setEmptyView(tvVide);
         lvNotes.setOnItemClickListener((parent, view, position, id) -> {
             Note note = adapter.getItem(position);
             if (note != null) {
@@ -87,12 +74,10 @@ public class AccueilActivity extends AppCompatActivity {
             }
         });
 
-        // Bouton d'ajout : mode création (pas de note_id)
         Button btnAjouter = findViewById(R.id.btnAjouter);
         btnAjouter.setOnClickListener(v ->
                 startActivity(new Intent(this, AjoutNoteActivity.class)));
 
-        // Récupère le choix de l'écran des matières
         lanceurMatieres = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 resultat -> {
@@ -111,7 +96,6 @@ public class AccueilActivity extends AppCompatActivity {
         Log.d(TAG, "onStart : l'écran devient visible");
     }
 
-    // Recharge la liste chaque fois que l'écran redevient actif
     @Override
     protected void onResume() {
         super.onResume();
@@ -141,10 +125,9 @@ public class AccueilActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         Log.d(TAG, "onDestroy : l'activité est détruite");
-        db.close();   // on referme la base proprement
+        db.close();
     }
 
-    // Sauvegarde le tri et la matière avant une rotation de l'écran
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -153,40 +136,31 @@ public class AccueilActivity extends AppCompatActivity {
         outState.putString("matiereNom", matiereNom);
     }
 
-    // ===== LISTE DES NOTES =====
-
-    // Lit la base de données et met à jour la liste
     private void chargerNotes() {
         adapter.remplacer(db.getNotes(recherche, matiereId, tri));
     }
 
-    // Affiche le nom de la matière filtrée sous le titre de la barre
     private void afficherFiltre() {
         if (getSupportActionBar() != null) {
             getSupportActionBar().setSubtitle(matiereId > 0 ? matiereNom : null);
         }
     }
 
-    // ===== MENU DE LA TOOLBAR =====
-
-    // Crée le menu de la barre du haut
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_accueil, menu);
-
-        // Configuration de la recherche
         MenuItem itemRecherche = menu.findItem(R.id.action_search);
         SearchView searchView = (SearchView) itemRecherche.getActionView();
         searchView.setQueryHint(getString(R.string.hint_recherche));
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                return false;   // pas d'action particulière, le filtre est déjà appliqué
+                return false;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                recherche = newText.trim();   // à chaque lettre tapée
+                recherche = newText.trim();
                 chargerNotes();
                 return true;
             }
@@ -194,7 +168,6 @@ public class AccueilActivity extends AppCompatActivity {
         return true;
     }
 
-    // Réagit au clic sur une icône de la barre du haut
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
@@ -211,8 +184,6 @@ public class AccueilActivity extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
-
-    // Petit menu qui s'ouvre sous l'icône de tri
     private void afficherMenuTri() {
         View ancre = findViewById(R.id.action_tri);
         if (ancre == null) {

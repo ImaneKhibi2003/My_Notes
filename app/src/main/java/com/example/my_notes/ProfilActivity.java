@@ -19,7 +19,6 @@ import androidx.core.view.WindowInsetsCompat;
 public class ProfilActivity extends AppCompatActivity {
 
     private static final String PREFS = "profil";
-
     private SharedPreferences prefs;
     private EditText etNom, etPrenom, etFiliere;
 
@@ -35,7 +34,6 @@ public class ProfilActivity extends AppCompatActivity {
             return windowInsets;
         });
 
-        // Barre du haut avec flèche de retour
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -49,8 +47,6 @@ public class ProfilActivity extends AppCompatActivity {
         etFiliere = findViewById(R.id.etFiliere);
         Button btnEnregistrer = findViewById(R.id.btnEnregistrerProfil);
 
-        // On affiche les informations déjà enregistrées (après une rotation,
-        // Android restaure déjà ce que l'utilisateur a tapé)
         if (savedInstanceState == null) {
             etNom.setText(prefs.getString("nom", ""));
             etPrenom.setText(prefs.getString("prenom", ""));
@@ -67,7 +63,6 @@ public class ProfilActivity extends AppCompatActivity {
         });
     }
 
-    // Menu en haut à droite (3 points) : À propos, Effacer toutes les notes
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_profil, menu);
@@ -99,7 +94,6 @@ public class ProfilActivity extends AppCompatActivity {
                 .show();
     }
 
-    // AlertDialog de confirmation avant d'effacer toutes les notes
     private void confirmerEffacement() {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.confirm_effacer_titre)

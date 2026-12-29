@@ -39,7 +39,6 @@ public class ListeMatieresActivity extends AppCompatActivity {
             return windowInsets;
         });
 
-        // Barre du haut avec une flèche de retour et une astuce en sous-titre
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -54,7 +53,6 @@ public class ListeMatieresActivity extends AppCompatActivity {
         lvMatieres.setAdapter(adapter);
         chargerMatieres();
 
-        // Clic sur une matière : on renvoie son id et son nom à l'Accueil
         lvMatieres.setOnItemClickListener((parent, view, position, id) -> {
             Matiere matiere = adapter.getItem(position);
             if (matiere != null) {
@@ -62,7 +60,6 @@ public class ListeMatieresActivity extends AppCompatActivity {
             }
         });
 
-        // Appui long sur une matière : suppression (avec confirmation)
         lvMatieres.setOnItemLongClickListener((parent, view, position, id) -> {
             Matiere matiere = adapter.getItem(position);
             if (matiere != null) {
@@ -71,18 +68,14 @@ public class ListeMatieresActivity extends AppCompatActivity {
             return true;
         });
 
-        // Bouton "toutes les notes" : id 0 = pas de filtre
         findViewById(R.id.btnToutes).setOnClickListener(v -> renvoyerChoix(0, ""));
     }
 
-    // Relit les matières dans la base et rafraîchit la liste
     private void chargerMatieres() {
         adapter.clear();
         adapter.addAll(db.getMatieres());
         adapter.notifyDataSetChanged();
     }
-
-    // ===== AJOUTER UNE MATIERE =====
 
     private void afficherDialogueAjout() {
         EditText champ = new EditText(this);
@@ -90,7 +83,6 @@ public class ListeMatieresActivity extends AppCompatActivity {
         champ.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         champ.setSingleLine(true);
 
-        // Petite marge autour du champ
         int marge = (int) (20 * getResources().getDisplayMetrics().density);
         FrameLayout conteneur = new FrameLayout(this);
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
@@ -102,11 +94,10 @@ public class ListeMatieresActivity extends AppCompatActivity {
         AlertDialog dialogue = new AlertDialog.Builder(this)
                 .setTitle(R.string.ajouter_matiere)
                 .setView(conteneur)
-                .setPositiveButton(R.string.ajouter, null)   // le clic est géré plus bas
+                .setPositiveButton(R.string.ajouter, null)
                 .setNegativeButton(R.string.annuler, null)
                 .create();
 
-        // On gère nous-mêmes le clic sur "Ajouter" pour garder la fenêtre ouverte en cas d'erreur
         dialogue.setOnShowListener(d ->
                 dialogue.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
                     String nom = champ.getText().toString().trim();
@@ -115,7 +106,7 @@ public class ListeMatieresActivity extends AppCompatActivity {
                         return;
                     }
                     long resultat = db.insererMatiere(nom);
-                    if (resultat == -1) {   // le nom existe déjà
+                    if (resultat == -1) {
                         champ.setError(getString(R.string.matiere_existe));
                         return;
                     }
@@ -124,17 +115,13 @@ public class ListeMatieresActivity extends AppCompatActivity {
                     dialogue.dismiss();
                 }));
 
-        // Ouvre le clavier automatiquement
         if (dialogue.getWindow() != null) {
             dialogue.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         }
         dialogue.show();
     }
 
-    // ===== SUPPRIMER UNE MATIERE =====
-
     private void confirmerSuppression(Matiere matiere) {
-        // Il faut garder au moins une matière (le formulaire d'ajout en a besoin)
         if (adapter.getCount() <= 1) {
             Toast.makeText(this, R.string.derniere_matiere, Toast.LENGTH_SHORT).show();
             return;
@@ -153,8 +140,6 @@ public class ListeMatieresActivity extends AppCompatActivity {
                     chargerMatieres();
                     Toast.makeText(this, R.string.matiere_supprimee, Toast.LENGTH_SHORT).show();
 
-                    // L'Accueil pouvait filtrer sur cette matière : on lui demande de revenir à "toutes"
-                    // (si l'utilisateur choisit ensuite une matière, ce choix remplace ce résultat)
                     Intent resultat = new Intent();
                     resultat.putExtra("matiere_id", 0L);
                     resultat.putExtra("matiere_nom", "");
@@ -164,7 +149,6 @@ public class ListeMatieresActivity extends AppCompatActivity {
                 .show();
     }
 
-    // Prépare la réponse pour l'Accueil et ferme cet écran
     private void renvoyerChoix(long matiereId, String matiereNom) {
         Intent resultat = new Intent();
         resultat.putExtra("matiere_id", matiereId);
@@ -172,8 +156,6 @@ public class ListeMatieresActivity extends AppCompatActivity {
         setResult(RESULT_OK, resultat);
         finish();
     }
-
-    // ===== MENU DE LA TOOLBAR =====
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {

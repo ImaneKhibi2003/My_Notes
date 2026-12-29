@@ -31,7 +31,6 @@
             android:paddingBottom="96dp"
             android:scrollbars="none" />
 
-        <!-- Affiché automatiquement quand la liste est vide -->
         <TextView
             android:id="@+id/tvVide"
             android:layout_width="match_parent"

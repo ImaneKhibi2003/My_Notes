@@ -22,7 +22,6 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <!-- Barre de couleur = priorité (verte, orange, rouge) -->
             <View
                 android:id="@+id/viPriorite"
                 android:layout_width="6dp"

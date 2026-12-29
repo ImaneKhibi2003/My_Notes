@@ -25,7 +25,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Titre -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
@@ -40,7 +39,6 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Matière -->
             <TextView
                 style="@style/MyNotes.Label"
                 android:layout_width="wrap_content"
@@ -57,7 +55,6 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="48dp" />
 
-            <!-- Contenu -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
@@ -74,7 +71,6 @@
                     android:minLines="6" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Priorité -->
             <TextView
                 style="@style/MyNotes.Label"
                 android:layout_width="wrap_content"
@@ -112,14 +108,12 @@
 
             </RadioGroup>
 
-            <!-- Favori -->
             <CheckBox
                 android:id="@+id/cbFavori"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/marquer_favori" />
 
-            <!-- Date : un clic ouvre le calendrier -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
@@ -139,7 +133,6 @@
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Heure : un clic ouvre l'horloge -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MyNotes.TextField"
                 android:layout_width="match_parent"
@@ -159,7 +152,6 @@
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Boutons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

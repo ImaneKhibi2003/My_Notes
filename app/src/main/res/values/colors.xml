@@ -2,4 +2,24 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Palette MyNotes : indigo + touches de turquoise -->
+    <color name="primary">#5B5BD6</color>
+    <color name="primary_dark">#3F3FA8</color>
+    <color name="primary_light">#E8E8FB</color>
+    <color name="accent">#14B8A6</color>
+
+    <!-- Fonds et textes -->
+    <color name="background">#F6F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="divider">#E5E7EB</color>
+    <color name="outline">#C9CDD6</color>
+
+    <!-- Favori et priorités -->
+    <color name="favorite">#F5B301</color>
+    <color name="priority_low">#22C55E</color>
+    <color name="priority_medium">#F59E0B</color>
+    <color name="priority_high">#EF4444</color>
 </resources>
